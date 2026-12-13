@@ -14,7 +14,7 @@
 
 1. Распакуй архив `NOIR_FINANCE_DEPLOY.zip`.
 2. На GitHub создай новый репозиторий, например `noir-finance`, и выбери **Public**. Deploy Button не работает с приватным исходным репозиторием.
-3. Загрузи **содержимое папки `noir-finance`** в корень репозитория (не саму внешнюю папку). Убедись, что `wrangler.toml`, `worker.js`, `package.json`, `.dev.vars.example`, `migrations/` и `public/` лежат в корне.
+3. Загрузи **содержимое папки `noir-finance`** в корень репозитория (не саму внешнюю папку). Убедись, что `wrangler.toml`, `worker.js`, `package.json`, `.dev.vars.example`, `migrations/` и `public/` лежат в корне
 4. Открой ссылку ниже, подставив адрес своего репозитория:
 
    `https://deploy.workers.cloudflare.com/?url=https://github.com/ТВОЙ_ЛОГИН/noir-finance`
