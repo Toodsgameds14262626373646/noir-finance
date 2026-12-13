@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<!-- saved from url=(0128)file:///E:/%D0%A4%D0%B8%D0%BD.%20%D0%98%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B/deepseek_html_20260807_6a26ab.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Калькулятор дохода · %</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #f0f4fe;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            padding: 32px 36px;
+            box-shadow: 0 8px 40px rgba(0, 20, 50, 0.08);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            gap: 10px;
+        }
+        .header h1 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #0b1a33;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: #eef2f9;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 13px;
+            color: #1f2a44;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .btn:hover {
+            background: #dce3ef;
+            transform: scale(1.02);
+        }
+        .btn-primary {
+            background: #1a4e8a;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0f3d6e;
+        }
+        .btn-success {
+            background: #2b7e4f;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #1f5f3b;
+        }
+        .btn-danger {
+            background: #d9534f;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #c9302c;
+        }
+        .btn-purple {
+            background: #8e44ad;
+            color: white;
+        }
+        .btn-purple:hover {
+            background: #7d3c98;
+        }
+        .btn-sm {
+            padding: 3px 10px;
+            font-size: 11px;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 600px) {
+            .input-group {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+        }
+        @media (max-width: 400px) {
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+        }
+        .input-group .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #4a5b78;
+            margin-bottom: 4px;
+        }
+        .input-group .field input {
+            width: 100%;
+            padding: 10px 16px;
+            border-radius: 60px;
+            border: 1px solid #dce3ef;
+            font-size: 15px;
+            background: white;
+            outline: none;
+            transition: 0.1s;
+        }
+        .input-group .field input:focus {
+            border-color: #1a4e8a;
+            box-shadow: 0 0 0 3px rgba(26, 78, 138, 0.1);
+        }
+        .input-group .field input::placeholder {
+            color: #bcc9dd;
+        }
+        .input-group .field .hint {
+            font-size: 11px;
+            color: #8c9bb0;
+            margin-top: 2px;
+        }
+
+        .btn-calc {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-radius: 60px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 600px) {
+            .results-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+        }
+        .result-card {
+            background: #f8faff;
+            border-radius: 20px;
+            padding: 14px 12px;
+            text-align: center;
+            border: 1px solid #e9edf4;
+            transition: 0.15s;
+        }
+        .result-card:hover {
+            border-color: #8e44ad;
+        }
+        .result-card .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #6b7f9c;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .result-card .value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0b1a33;
+            margin-top: 4px;
+        }
+        .result-card .value small {
+            font-size: 13px;
+            font-weight: 400;
+            color: #7a8aa3;
+        }
+        .result-card .value.green {
+            color: #2b7e4f;
+        }
+        .result-card .value.purple {
+            color: #8e44ad;
+        }
+        .result-card .value.orange {
+            color: #e67e22;
+        }
+        .result-card .value.blue {
+            color: #1a4e8a;
+        }
+
+        .extra-info {
+            background: #f8faff;
+            border-radius: 20px;
+            padding: 16px 20px;
+            border: 1px solid #e9edf4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .extra-info .item .label {
+            font-size: 12px;
+            color: #6b7f9c;
+        }
+        .extra-info .item .value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0b1a33;
+        }
+        .extra-info .item .value small {
+            font-size: 13px;
+            font-weight: 400;
+            color: #7a8aa3;
+        }
+
+        .target-block {
+            background: linear-gradient(135deg, #0f1a2e, #1a2a3f);
+            border-radius: 20px;
+            padding: 20px 24px;
+            margin-top: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .target-block .label {
+            font-size: 13px;
+            color: #6b7f9c;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .target-block .big {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2ecc71;
+            margin-top: 4px;
+        }
+        .target-block .big small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #6b7f9c;
+        }
+        .target-block .sub {
+            font-size: 14px;
+            color: #6b7f9c;
+            margin-top: 4px;
+        }
+        .target-block .sub strong {
+            color: #f1c40f;
+        }
+        .target-block .yearly-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .target-block .yearly-grid .year-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .target-block .yearly-grid .year-item .year {
+            font-size: 11px;
+            color: #6b7f9c;
+        }
+        .target-block .yearly-grid .year-item .value {
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+            margin-top: 2px;
+        }
+        .target-block .yearly-grid .year-item .value small {
+            font-size: 11px;
+            font-weight: 400;
+            color: #6b7f9c;
+        }
+        .target-block .yearly-grid .year-item .income {
+            font-size: 12px;
+            color: #2ecc71;
+            font-weight: 600;
+        }
+
+        .presets {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .presets .btn {
+            font-size: 12px;
+            padding: 4px 14px;
+        }
+
+        .footnote {
+            margin-top: 20px;
+            color: #8c9bb0;
+            font-size: 13px;
+            border-top: 1px solid #edf2f9;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .file-input-hidden {
+            display: none;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .target-mode-tabs {
+            display: flex;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 60px;
+            padding: 3px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .target-mode-tabs .btn {
+            border-radius: 60px;
+            background: transparent;
+            padding: 5px 16px;
+            font-size: 13px;
+            color: #6b7f9c;
+            border: none;
+        }
+        .target-mode-tabs .btn.active {
+            background: rgba(43, 126, 79, 0.2);
+            color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="header">
+        <h1>💰 Доход от суммы</h1>
+        <div class="header-actions">
+            <button class="btn btn-success" onclick="exportJSON()">📤 Экспорт</button>
+            <button class="btn btn-warning" onclick="document.getElementById(&#39;importFile&#39;).click()">📥 Импорт</button>
+            <input type="file" id="importFile" class="file-input-hidden" accept=".json" onchange="importJSON(event)">
+            <button class="btn btn-danger" onclick="resetAll()">🔄 Сброс</button>
+        </div>
+    </div>
+
+    <!-- Быстрые примеры -->
+    <div class="presets">
+        <span style="font-size:12px;color:#6b7f9c;">📌 Примеры:</span>
+        <button class="btn btn-sm" onclick="loadPreset(&#39;small&#39;)">💳 10к</button>
+        <button class="btn btn-sm" onclick="loadPreset(&#39;medium&#39;)">💳 100к</button>
+        <button class="btn btn-sm" onclick="loadPreset(&#39;big&#39;)">💳 500к</button>
+        <button class="btn btn-sm" onclick="loadPreset(&#39;million&#39;)">💳 1млн</button>
+        <button class="btn btn-sm" onclick="loadPreset(&#39;deposit&#39;)">🏦 Вклад 10%</button>
+        <button class="btn btn-sm" onclick="loadPreset(&#39;days30&#39;)">📅 30 дней</button>
+        <button class="btn btn-sm" onclick="loadPreset(&#39;days100&#39;)">📅 100 дней</button>
+    </div>
+
+    <!-- Ввод -->
+    <div class="input-group">
+        <div class="field">
+            <label>💰 Сумма</label>
+            <input type="number" id="capital" placeholder="100000" step="0.01" min="0">
+            <div class="hint">Сколько у тебя денег</div>
+        </div>
+        <div class="field">
+            <label>📈 Годовая ставка (%)</label>
+            <input type="number" id="rate" placeholder="10" step="0.01" min="0">
+            <div class="hint">Доходность в год</div>
+        </div>
+        <div class="field">
+            <label>📅 Количество дней</label>
+            <input type="number" id="days" placeholder="365" step="1" min="1">
+            <div class="hint">За сколько дней посчитать доход</div>
+        </div>
+    </div>
+
+    <button class="btn btn-primary btn-calc" onclick="calculate()">🧮 Рассчитать доход</button>
+
+    <!-- Результаты -->
+    <div class="results-grid" id="resultsGrid">
+        <div class="result-card">
+            <div class="label">В день</div>
+            <div class="value green" id="resultDay">3.29 <small>₽</small></div>
+        </div>
+        <div class="result-card">
+            <div class="label">В неделю</div>
+            <div class="value purple" id="resultWeek">23.08 <small>₽</small></div>
+        </div>
+        <div class="result-card">
+            <div class="label">В месяц</div>
+            <div class="value orange" id="resultMonth">100.00 <small>₽</small></div>
+        </div>
+        <div class="result-card">
+            <div class="label">За период</div>
+            <div class="value blue" id="resultPeriod">5589.04 <small>₽</small></div>
+        </div>
+    </div>
+
+    <!-- ЦЕЛЬ -->
+    <div class="target-block" id="targetBlock">
+        <div class="target-mode-tabs">
+            <button class="btn" data-mode="year" onclick="setTargetMode(&#39;year&#39;)">📅 К 2030 году</button>
+            <button class="btn active" data-mode="days" onclick="setTargetMode(&#39;days&#39;)">📆 За N дней</button>
+        </div>
+        <div class="label" id="targetLabel">🎯 За указанный период</div>
+        <div class="big" id="targetAmount">20589 <small>₽</small></div>
+        <div class="sub" id="targetSub">За 1700 дней · доход: 5589.04 ₽</div>
+        <div class="yearly-grid" id="yearlyGrid">
+                        <div class="year-item" style="">
+                            <div class="year">1 мес</div>
+                            <div class="value">15099 <small>₽</small></div>
+                            <div class="income">+99 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">2 мес</div>
+                            <div class="value">15198 <small>₽</small></div>
+                            <div class="income">+99 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">3 мес</div>
+                            <div class="value">15298 <small>₽</small></div>
+                            <div class="income">+100 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">4 мес</div>
+                            <div class="value">15398 <small>₽</small></div>
+                            <div class="income">+101 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">5 мес</div>
+                            <div class="value">15500 <small>₽</small></div>
+                            <div class="income">+101 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">6 мес</div>
+                            <div class="value">15602 <small>₽</small></div>
+                            <div class="income">+102 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">7 мес</div>
+                            <div class="value">15704 <small>₽</small></div>
+                            <div class="income">+103 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">8 мес</div>
+                            <div class="value">15807 <small>₽</small></div>
+                            <div class="income">+103 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">9 мес</div>
+                            <div class="value">15911 <small>₽</small></div>
+                            <div class="income">+104 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">10 мес</div>
+                            <div class="value">16016 <small>₽</small></div>
+                            <div class="income">+105 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">11 мес</div>
+                            <div class="value">16121 <small>₽</small></div>
+                            <div class="income">+105 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">12 мес</div>
+                            <div class="value">16227 <small>₽</small></div>
+                            <div class="income">+106 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">13 мес</div>
+                            <div class="value">16334 <small>₽</small></div>
+                            <div class="income">+107 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">14 мес</div>
+                            <div class="value">16441 <small>₽</small></div>
+                            <div class="income">+107 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">15 мес</div>
+                            <div class="value">16550 <small>₽</small></div>
+                            <div class="income">+108 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">16 мес</div>
+                            <div class="value">16658 <small>₽</small></div>
+                            <div class="income">+109 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">17 мес</div>
+                            <div class="value">16768 <small>₽</small></div>
+                            <div class="income">+110 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">18 мес</div>
+                            <div class="value">16878 <small>₽</small></div>
+                            <div class="income">+110 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">19 мес</div>
+                            <div class="value">16989 <small>₽</small></div>
+                            <div class="income">+111 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">20 мес</div>
+                            <div class="value">17101 <small>₽</small></div>
+                            <div class="income">+112 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">21 мес</div>
+                            <div class="value">17213 <small>₽</small></div>
+                            <div class="income">+112 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">22 мес</div>
+                            <div class="value">17326 <small>₽</small></div>
+                            <div class="income">+113 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">23 мес</div>
+                            <div class="value">17440 <small>₽</small></div>
+                            <div class="income">+114 ₽</div>
+                        </div>
+                    
+                        <div class="year-item" style="">
+                            <div class="year">24 мес</div>
+                            <div class="value">17555 <small>₽</small></div>
+                            <div class="income">+115 ₽</div>
+                        </div>
+                    </div>
+    </div>
+
+    <!-- Дополнительная информация -->
+    <div class="extra-info" id="extraInfo">
+        <div class="item">
+            <div class="label">💰 Капитал</div>
+            <div class="value" id="extraCapital">15&nbsp;000 <small>₽</small></div>
+        </div>
+        <div class="item">
+            <div class="label">📈 Доходность</div>
+            <div class="value" id="extraRate">8.00 <small>%</small></div>
+        </div>
+        <div class="item">
+            <div class="label">⏳ Окупаемость (дней)</div>
+            <div class="value" id="extraPayback">4&nbsp;563 дн.</div>
+        </div>
+        <div class="item">
+            <div class="label">📅 Доход за 30 дней</div>
+            <div class="value" id="extraMonthIncome">98.63 <small>₽</small></div>
+        </div>
+    </div>
+
+    <div class="footnote">
+        <span>⚡ Данные в localStorage</span>
+        <span style="opacity:0.6;">простой процент, без капитализации</span>
+    </div>
+</div>
+
+<script>
+    // ================================================================
+    // ДАННЫЕ
+    // ================================================================
+    const STORAGE_KEY = 'incomeCalculatorData';
+    const TARGET_DATE = new Date(2030, 0, 1);
+    let targetMode = 'year';
+
+    // ================================================================
+    // ИНИЦИАЛИЗАЦИЯ
+    // ================================================================
+    function init() {
+        loadData();
+        calculate();
+    }
+
+    function loadData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const data = JSON.parse(raw);
+                document.getElementById('capital').value = data.capital || '';
+                document.getElementById('rate').value = data.rate || '';
+                document.getElementById('days').value = data.days || 365;
+                targetMode = data.targetMode || 'year';
+            }
+        } catch(e) {}
+        if (!document.getElementById('capital').value && !document.getElementById('rate').value) {
+            document.getElementById('capital').value = 100000;
+            document.getElementById('rate').value = 10;
+            document.getElementById('days').value = 365;
+        }
+        updateTargetTabs();
+    }
+
+    function saveData() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                capital: document.getElementById('capital').value,
+                rate: document.getElementById('rate').value,
+                days: document.getElementById('days').value,
+                targetMode: targetMode,
+            }));
+        } catch(e) {}
+    }
+
+    function updateTargetTabs() {
+        document.querySelectorAll('.target-mode-tabs .btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.mode === targetMode);
+        });
+        document.getElementById('targetLabel').textContent = targetMode === 'year' 
+            ? '🎯 К 1 января 2030 года' 
+            : '🎯 За указанный период';
+    }
+
+    function setTargetMode(mode) {
+        targetMode = mode;
+        updateTargetTabs();
+        saveData();
+        calculate();
+    }
+
+    // ================================================================
+    // РАСЧЁТ
+    // ================================================================
+    function calculate() {
+        saveData();
+
+        const capital = parseFloat(document.getElementById('capital').value) || 0;
+        const rate = parseFloat(document.getElementById('rate').value) || 0;
+        const days = parseFloat(document.getElementById('days').value) || 365;
+
+        const yearIncome = capital * (rate / 100);
+        const dayIncome = yearIncome / 365;
+        const monthIncome = yearIncome / 12;
+        const weekIncome = yearIncome / 52;
+        const periodIncome = dayIncome * days;
+
+        document.getElementById('resultDay').innerHTML = dayIncome.toFixed(2) + ' <small>₽</small>';
+        document.getElementById('resultWeek').innerHTML = weekIncome.toFixed(2) + ' <small>₽</small>';
+        document.getElementById('resultMonth').innerHTML = monthIncome.toFixed(2) + ' <small>₽</small>';
+        document.getElementById('resultPeriod').innerHTML = periodIncome.toFixed(2) + ' <small>₽</small>';
+
+        document.getElementById('extraCapital').innerHTML = capital.toLocaleString() + ' <small>₽</small>';
+        document.getElementById('extraRate').innerHTML = rate.toFixed(2) + ' <small>%</small>';
+
+        if (dayIncome > 0) {
+            const paybackDays = Math.ceil(capital / dayIncome);
+            document.getElementById('extraPayback').textContent = paybackDays.toLocaleString() + ' дн.';
+        } else {
+            document.getElementById('extraPayback').textContent = '∞';
+        }
+        document.getElementById('extraMonthIncome').innerHTML = (dayIncome * 30).toFixed(2) + ' <small>₽</small>';
+
+        const colors = ['green', 'purple', 'orange', 'blue'];
+        document.querySelectorAll('.result-card .value').forEach((el, i) => {
+            el.className = 'value ' + colors[i % colors.length];
+        });
+
+        // ================================================================
+        // РАСЧЁТ ЦЕЛИ
+        // ================================================================
+        const grid = document.getElementById('yearlyGrid');
+
+        if (targetMode === 'year') {
+            const today = new Date();
+            let years = TARGET_DATE.getFullYear() - today.getFullYear();
+            if (today > TARGET_DATE) years = 0;
+
+            const totalIncome = yearIncome * years;
+            const total = capital + totalIncome;
+
+            document.getElementById('targetAmount').innerHTML = total.toFixed(0) + ' <small>₽</small>';
+            document.getElementById('targetSub').innerHTML = 
+                years > 0 
+                    ? `За ${years} ${declOfNum(years, ['год', 'года', 'лет'])} · доход: ${totalIncome.toFixed(2)} ₽`
+                    : 'Дата уже прошла или сегодня';
+
+            if (years > 0) {
+                let html = '';
+                let currentCapital = capital;
+                const currentYear = today.getFullYear();
+                for (let i = 0; i <= years; i++) {
+                    const year = currentYear + i;
+                    const yearIncomeCurrent = currentCapital * (rate / 100);
+                    const yearTotal = currentCapital + yearIncomeCurrent;
+                    const isLast = i === years;
+                    html += `
+                        <div class="year-item" style="${isLast ? 'border-color: #2ecc71;' : ''}">
+                            <div class="year">${year}</div>
+                            <div class="value">${yearTotal.toFixed(0)} <small>₽</small></div>
+                            <div class="income">+${yearIncomeCurrent.toFixed(0)} ₽</div>
+                        </div>
+                    `;
+                    currentCapital = yearTotal;
+                }
+                grid.innerHTML = html;
+            } else {
+                grid.innerHTML = `<div style="grid-column:1/-1;color:#6b7f9c;text-align:center;padding:10px;">Нет данных</div>`;
+            }
+        } else {
+            // Режим "За N дней"
+            const totalIncome = dayIncome * days;
+            const total = capital + totalIncome;
+
+            document.getElementById('targetAmount').innerHTML = total.toFixed(0) + ' <small>₽</small>';
+            document.getElementById('targetSub').innerHTML = 
+                days > 0 
+                    ? `За ${days} дней · доход: ${totalIncome.toFixed(2)} ₽`
+                    : 'Введите количество дней';
+
+            // Показываем разбивку по месяцам
+            if (days > 0) {
+                let html = '';
+                const months = Math.ceil(days / 30);
+                let currentCapital = capital;
+                const monthDays = Math.min(30, days);
+
+                for (let i = 0; i < months && i < 24; i++) {
+                    const daysInMonth = Math.min(30, days - i * 30);
+                    const monthIncomeCurrent = currentCapital * (rate / 100) * (daysInMonth / 365);
+                    const monthTotal = currentCapital + monthIncomeCurrent;
+                    const isLast = i === months - 1;
+                    html += `
+                        <div class="year-item" style="${isLast ? 'border-color: #2ecc71;' : ''}">
+                            <div class="year">${i + 1} мес</div>
+                            <div class="value">${monthTotal.toFixed(0)} <small>₽</small></div>
+                            <div class="income">+${monthIncomeCurrent.toFixed(0)} ₽</div>
+                        </div>
+                    `;
+                    currentCapital = monthTotal;
+                }
+                grid.innerHTML = html;
+            } else {
+                grid.innerHTML = `<div style="grid-column:1/-1;color:#6b7f9c;text-align:center;padding:10px;">Нет данных</div>`;
+            }
+        }
+    }
+
+    function declOfNum(num, titles) {
+        const cases = [2, 0, 1, 1, 1, 2];
+        return titles[(num % 100 > 4 && num % 100 < 20) ? 2 : cases[(num % 10 < 5) ? num % 10 : 5]];
+    }
+
+    // ================================================================
+    // БЫСТРЫЕ ПРИМЕРЫ
+    // ================================================================
+    const PRESETS = {
+        small: { capital: 10000, rate: 10, days: 365 },
+        medium: { capital: 100000, rate: 10, days: 365 },
+        big: { capital: 500000, rate: 10, days: 365 },
+        million: { capital: 1000000, rate: 10, days: 365 },
+        deposit: { capital: 100000, rate: 18, days: 365 },
+        days30: { capital: 100000, rate: 10, days: 30 },
+        days100: { capital: 100000, rate: 10, days: 100 },
+    };
+
+    function loadPreset(id) {
+        const p = PRESETS[id];
+        if (!p) return;
+        document.getElementById('capital').value = p.capital;
+        document.getElementById('rate').value = p.rate;
+        document.getElementById('days').value = p.days || 365;
+        saveData();
+        calculate();
+    }
+
+    // ================================================================
+    // ЭКСПОРТ / ИМПОРТ
+    // ================================================================
+    function exportJSON() {
+        const data = {
+            capital: document.getElementById('capital').value,
+            rate: document.getElementById('rate').value,
+            days: document.getElementById('days').value,
+            targetMode: targetMode,
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `income_${new Date().toISOString().slice(0,10)}.json`;
+        link.click();
+    }
+
+    function importJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                document.getElementById('capital').value = data.capital || '';
+                document.getElementById('rate').value = data.rate || '';
+                document.getElementById('days').value = data.days || 365;
+                if (data.targetMode) targetMode = data.targetMode;
+                saveData();
+                updateTargetTabs();
+                calculate();
+                alert('Данные импортированы');
+            } catch(err) {
+                alert('Ошибка: ' + err.message);
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    }
+
+    function resetAll() {
+        if (!confirm('Сбросить все данные?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        document.getElementById('capital').value = 100000;
+        document.getElementById('rate').value = 10;
+        document.getElementById('days').value = 365;
+        targetMode = 'year';
+        updateTargetTabs();
+        calculate();
+    }
+
+    // ================================================================
+    // АВТОСОХРАНЕНИЕ
+    // ================================================================
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('change', function() {
+            saveData();
+            calculate();
+        });
+    });
+
+    // ================================================================
+    // ЗАПУСК
+    // ================================================================
+    init();
+</script>
+
+</body></html>

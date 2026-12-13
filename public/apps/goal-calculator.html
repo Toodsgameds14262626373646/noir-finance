@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<!-- saved from url=(0071)file:///C:/Users/PlayPoint/Downloads/deepseek_html_20260717_e3e51e.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Финансовая цель · Калькулятор</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #f0f4fe;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            padding: 28px 32px;
+            box-shadow: 0 8px 40px rgba(0, 20, 50, 0.08);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0b1a33;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: #eef2f9;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #1f2a44;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn:hover {
+            background: #dce3ef;
+            transform: scale(1.02);
+        }
+        .btn-primary {
+            background: #1a4e8a;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0f3d6e;
+        }
+        .btn-success {
+            background: #2b7e4f;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #1f5f3b;
+        }
+        .btn-danger {
+            background: #d9534f;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #c9302c;
+        }
+        .btn-purple {
+            background: #8e44ad;
+            color: white;
+        }
+        .btn-purple:hover {
+            background: #7d3c98;
+        }
+        .btn-sm {
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 700px) {
+            .calc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .calc-card {
+            background: #f8faff;
+            border-radius: 24px;
+            padding: 18px 20px;
+            border: 2px solid #e9edf4;
+            transition: 0.15s;
+        }
+        .calc-card.active {
+            border-color: #8e44ad;
+            background: #f8f2fc;
+        }
+        .calc-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0b1a33;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .calc-card h3 .badge {
+            font-size: 11px;
+            background: #8e44ad;
+            color: white;
+            padding: 1px 12px;
+            border-radius: 30px;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #4a5b78;
+            margin-bottom: 2px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px 14px;
+            border-radius: 60px;
+            border: 1px solid #dce3ef;
+            font-size: 14px;
+            background: white;
+            outline: none;
+            transition: 0.1s;
+        }
+        .form-group input:focus {
+            border-color: #8e44ad;
+            box-shadow: 0 0 0 2px rgba(142, 68, 173, 0.12);
+        }
+        .form-group .hint {
+            font-size: 12px;
+            color: #8c9bb0;
+            margin-top: 2px;
+        }
+        .result-box {
+            background: #f0f4fe;
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-top: 12px;
+            border-left: 4px solid #8e44ad;
+        }
+        .result-box .big {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0b1a33;
+        }
+        .result-box .big small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #6b7f9c;
+        }
+        .result-box .sub {
+            font-size: 13px;
+            color: #4a5b78;
+            margin-top: 2px;
+        }
+        .result-box .highlight {
+            color: #8e44ad;
+            font-weight: 600;
+        }
+        .chart-wrapper {
+            background: #fafcff;
+            border-radius: 24px;
+            padding: 16px 18px 10px;
+            border: 1px solid #eef2f8;
+            margin-top: 20px;
+        }
+        .chart-wrapper h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1f2f48;
+            margin-bottom: 6px;
+        }
+        .chart-container {
+            height: 200px;
+            position: relative;
+        }
+        .presets {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .presets .btn {
+            font-size: 12px;
+            padding: 4px 14px;
+        }
+        .footnote {
+            margin-top: 20px;
+            color: #8c9bb0;
+            font-size: 13px;
+            border-top: 1px solid #edf2f9;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .file-input-hidden {
+            display: none;
+        }
+        .mode-tabs {
+            display: flex;
+            gap: 4px;
+            background: #eef2f9;
+            border-radius: 60px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+        .mode-tabs .btn {
+            border-radius: 60px;
+            background: transparent;
+            padding: 6px 20px;
+            font-size: 13px;
+        }
+        .mode-tabs .btn.active {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #eef2f9;
+            border-radius: 60px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8e44ad, #2b7e4f);
+            border-radius: 60px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="header">
+        <h1>🎯 Финансовая цель</h1>
+        <div class="header-actions">
+            <button class="btn btn-success" onclick="exportJSON()">📤 Экспорт</button>
+            <button class="btn btn-warning" onclick="document.getElementById(&#39;importFile&#39;).click()">📥 Импорт</button>
+            <input type="file" id="importFile" class="file-input-hidden" accept=".json" onchange="importJSON(event)">
+            <button class="btn btn-danger" onclick="resetAll()">🔄 Сброс</button>
+        </div>
+    </div>
+
+    <!-- Режимы -->
+    <div class="mode-tabs">
+        <button class="btn active" data-mode="byAmount" onclick="switchMode(&#39;byAmount&#39;)">💰 По сумме</button>
+        <button class="btn" data-mode="byDays" onclick="switchMode(&#39;byDays&#39;)">📅 По срокам</button>
+    </div>
+
+    <!-- РЕЖИМ: ПО СУММЕ В ДЕНЬ -->
+    <div id="mode-byAmount" class="">
+        <div class="presets">
+            <span style="font-size:13px;color:#6b7f9c;display:flex;align-items:center;">📌 Примеры:</span>
+            <button class="btn btn-sm" onclick="loadPreset(&#39;phone&#39;)">📱 Телефон 50к</button>
+            <button class="btn btn-sm" onclick="loadPreset(&#39;pc&#39;)">🖥️ ПК 120к</button>
+            <button class="btn btn-sm" onclick="loadPreset(&#39;car&#39;)">🚗 Авто 500к</button>
+            <button class="btn btn-sm" onclick="loadPreset(&#39;flat&#39;)">🏠 Квартира 3млн</button>
+        </div>
+
+        <div class="calc-grid">
+            <div class="calc-card" id="cardByAmount">
+                <h3>📥 Вводим данные</h3>
+                <div class="form-group">
+                    <label>🎯 Цель (сколько денег нужно)</label>
+                    <input type="number" id="targetAmount" value="50000" step="100" min="1">
+                </div>
+                <div class="form-group">
+                    <label>📅 Срок (дней)</label>
+                    <input type="number" id="targetDays" value="365" step="1" min="1">
+                </div>
+                <div class="form-group">
+                    <label>📈 Годовая ставка (%)</label>
+                    <input type="number" id="rateAmount" value="0" step="0.1" min="0">
+                    <div class="hint">Если деньги лежат на вкладе или под проценты</div>
+                </div>
+                <button class="btn btn-primary" onclick="calculateByAmount()" style="width:100%;justify-content:center;padding:10px;">🧮 Рассчитать</button>
+            </div>
+
+            <div class="calc-card" id="resultByAmount">
+                <h3>📊 Результат</h3>
+                <div id="resultByAmountContent">
+            <div class="result-box">
+                <div class="big">191.17 <small>₽/день</small></div>
+                <div class="sub">С учётом 8% годовых · за 1150 дней достигнете 250&nbsp;000 ₽</div>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:#4a5b78;">
+                <span>📅 Всего: 1150 дней</span>
+                <span>📈 Ставка: 8%</span>
+                <span>💰 Итого: 250000.00 ₽</span>
+            </div>
+        </div>
+                <div style="margin-top:8px;">
+                    <div class="progress-bar"><div class="fill" id="progressByAmount" style="width: 100%;"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:#6b7f9c;margin-top:2px;">
+                        <span>0 ₽</span>
+                        <span id="progressLabelByAmount">100.0%</span>
+                        <span id="targetLabelByAmount">250&nbsp;000 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- РЕЖИМ: ПО СРОКАМ -->
+    <div id="mode-byDays" class="hidden">
+        <div class="presets">
+            <span style="font-size:13px;color:#6b7f9c;display:flex;align-items:center;">📌 Примеры:</span>
+            <button class="btn btn-sm" onclick="loadPreset(&#39;daily100&#39;)">💰 100₽/день</button>
+            <button class="btn btn-sm" onclick="loadPreset(&#39;daily300&#39;)">💰 300₽/день</button>
+            <button class="btn btn-sm" onclick="loadPreset(&#39;daily500&#39;)">💰 500₽/день</button>
+            <button class="btn btn-sm" onclick="loadPreset(&#39;daily1000&#39;)">💰 1000₽/день</button>
+        </div>
+
+        <div class="calc-grid">
+            <div class="calc-card" id="cardByDays">
+                <h3>📥 Вводим данные</h3>
+                <div class="form-group">
+                    <label>🎯 Цель (сколько денег нужно)</label>
+                    <input type="number" id="targetAmountDays" value="50000" step="100" min="1">
+                </div>
+                <div class="form-group">
+                    <label>💰 Ежедневный взнос</label>
+                    <input type="number" id="dailyAmount" value="100" step="1" min="1">
+                </div>
+                <div class="form-group">
+                    <label>📈 Годовая ставка (%)</label>
+                    <input type="number" id="rateDays" value="0" step="0.1" min="0">
+                    <div class="hint">Если деньги лежат на вкладе или под проценты</div>
+                </div>
+                <button class="btn btn-primary" onclick="calculateByDays()" style="width:100%;justify-content:center;padding:10px;">🧮 Рассчитать</button>
+            </div>
+
+            <div class="calc-card" id="resultByDays">
+                <h3>📊 Результат</h3>
+                <div id="resultByDaysContent">
+                    <div class="result-box">
+                        <div class="big">0 <small>дней</small></div>
+                        <div class="sub">Потребуется времени</div>
+                    </div>
+                </div>
+                <div style="margin-top:8px;">
+                    <div class="progress-bar"><div class="fill" id="progressByDays" style="width:0%;"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:#6b7f9c;margin-top:2px;">
+                        <span>0 ₽</span>
+                        <span id="progressLabelByDays">0%</span>
+                        <span id="targetLabelByDays">50 000 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ГРАФИК (общий) -->
+    <div class="chart-wrapper" id="chartWrapper">
+        <h4>📈 Рост накоплений</h4>
+        <div class="chart-container"><canvas id="goalChart" height="200" style="display: block; box-sizing: border-box; height: 200px; width: 798px;" width="798"></canvas></div>
+    </div>
+
+    <div class="footnote">
+        <span>⚡ Данные в localStorage · автосохранение</span>
+        <span style="opacity:0.6;">проценты начисляются ежедневно</span>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+    // ================================================================
+    // ГЛОБАЛЬНЫЕ
+    // ================================================================
+    let chartInstance = null;
+    let currentMode = 'byAmount';
+    const STORAGE_KEY = 'goalData';
+
+    // ================================================================
+    // ИНИЦИАЛИЗАЦИЯ
+    // ================================================================
+    function init() {
+        loadData();
+        switchMode('byAmount');
+    }
+
+    // ================================================================
+    // ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ
+    // ================================================================
+    function switchMode(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.mode-tabs .btn').forEach(b => b.classList.remove('active'));
+        document.querySelector(`.mode-tabs .btn[data-mode="${mode}"]`).classList.add('active');
+        document.querySelectorAll('[id^="mode-"]').forEach(el => el.classList.add('hidden'));
+        document.getElementById(`mode-${mode}`).classList.remove('hidden');
+        if (mode === 'byAmount') calculateByAmount();
+        else calculateByDays();
+    }
+
+    // ================================================================
+    // LOAD / SAVE
+    // ================================================================
+    function saveData() {
+        const data = {
+            targetAmount: document.getElementById('targetAmount').value,
+            targetDays: document.getElementById('targetDays').value,
+            rateAmount: document.getElementById('rateAmount').value,
+            targetAmountDays: document.getElementById('targetAmountDays').value,
+            dailyAmount: document.getElementById('dailyAmount').value,
+            rateDays: document.getElementById('rateDays').value,
+        };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+    }
+
+    function loadData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const data = JSON.parse(raw);
+                document.getElementById('targetAmount').value = data.targetAmount || 50000;
+                document.getElementById('targetDays').value = data.targetDays || 365;
+                document.getElementById('rateAmount').value = data.rateAmount || 0;
+                document.getElementById('targetAmountDays').value = data.targetAmountDays || 50000;
+                document.getElementById('dailyAmount').value = data.dailyAmount || 100;
+                document.getElementById('rateDays').value = data.rateDays || 0;
+            }
+        } catch(e) {}
+    }
+
+    // ================================================================
+    // РАСЧЁТ ПО СУММЕ (сколько в день)
+    // ================================================================
+    function calculateByAmount() {
+        saveData();
+        const target = parseFloat(document.getElementById('targetAmount').value) || 0;
+        const days = parseFloat(document.getElementById('targetDays').value) || 1;
+        const rate = parseFloat(document.getElementById('rateAmount').value) || 0;
+
+        if (target <= 0 || days <= 0) {
+            document.getElementById('resultByAmountContent').innerHTML = `
+                <div class="result-box">
+                    <div class="big">⚠️</div>
+                    <div class="sub">Введите цель и срок</div>
+                </div>
+            `;
+            document.getElementById('chartWrapper').classList.add('hidden');
+            return;
+        }
+
+        // Ежедневная ставка
+        const dailyRate = rate / 100 / 365;
+
+        // Формула аннуитета: взнос = цель * (r / ((1+r)^n - 1))
+        let dailyContribution;
+        if (dailyRate === 0) {
+            dailyContribution = target / days;
+        } else {
+            dailyContribution = target * dailyRate / (Math.pow(1 + dailyRate, days) - 1);
+        }
+
+        // График роста
+        const labels = [];
+        const data = [];
+        let balance = 0;
+        const steps = Math.min(days, 365);
+        const step = Math.max(1, Math.floor(days / steps));
+
+        for (let i = 0; i <= days; i += step) {
+            if (i > 0) {
+                balance = balance * (1 + dailyRate) + dailyContribution;
+            }
+            labels.push(i);
+            data.push(Math.round(balance * 100) / 100);
+        }
+        // Добавляем последний день
+        if (labels[labels.length - 1] !== days) {
+            balance = 0;
+            for (let i = 1; i <= days; i++) {
+                balance = balance * (1 + dailyRate) + dailyContribution;
+            }
+            labels.push(days);
+            data.push(Math.round(balance * 100) / 100);
+        }
+
+        const total = data[data.length - 1] || 0;
+
+        document.getElementById('resultByAmountContent').innerHTML = `
+            <div class="result-box">
+                <div class="big">${dailyContribution.toFixed(2)} <small>₽/день</small></div>
+                <div class="sub">${rate > 0 ? `С учётом ${rate}% годовых · ` : ''}за ${days} дней достигнете ${target.toLocaleString()} ₽</div>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:#4a5b78;">
+                <span>📅 Всего: ${days} дней</span>
+                <span>📈 Ставка: ${rate}%</span>
+                <span>💰 Итого: ${total.toFixed(2)} ₽</span>
+            </div>
+        `;
+
+        const progress = Math.min(100, (total / target) * 100);
+        document.getElementById('progressByAmount').style.width = progress + '%';
+        document.getElementById('progressLabelByAmount').textContent = progress.toFixed(1) + '%';
+        document.getElementById('targetLabelByAmount').textContent = target.toLocaleString() + ' ₽';
+
+        renderChart(labels, data, `Ежедневный взнос: ${dailyContribution.toFixed(2)} ₽ · ${days} дней`, target);
+        document.getElementById('chartWrapper').classList.remove('hidden');
+    }
+
+    // ================================================================
+    // РАСЧЁТ ПО СРОКАМ (сколько времени)
+    // ================================================================
+    function calculateByDays() {
+        saveData();
+        const target = parseFloat(document.getElementById('targetAmountDays').value) || 0;
+        const daily = parseFloat(document.getElementById('dailyAmount').value) || 1;
+        const rate = parseFloat(document.getElementById('rateDays').value) || 0;
+
+        if (target <= 0 || daily <= 0) {
+            document.getElementById('resultByDaysContent').innerHTML = `
+                <div class="result-box">
+                    <div class="big">⚠️</div>
+                    <div class="sub">Введите цель и ежедневный взнос</div>
+                </div>
+            `;
+            document.getElementById('chartWrapper').classList.add('hidden');
+            return;
+        }
+
+        const dailyRate = rate / 100 / 365;
+        let days;
+
+        if (dailyRate === 0) {
+            days = Math.ceil(target / daily);
+        } else {
+            // Формула: n = ln(1 + (цель * r) / взнос) / ln(1 + r)
+            const r = dailyRate;
+            const p = daily;
+            const fv = target;
+            days = Math.ceil(Math.log(1 + (fv * r) / p) / Math.log(1 + r));
+        }
+
+        // График роста
+        const labels = [];
+        const data = [];
+        let balance = 0;
+        const steps = Math.min(days, 365);
+        const step = Math.max(1, Math.floor(days / steps));
+
+        for (let i = 0; i <= days; i += step) {
+            if (i > 0) {
+                balance = balance * (1 + dailyRate) + daily;
+            }
+            labels.push(i);
+            data.push(Math.round(balance * 100) / 100);
+        }
+        if (labels[labels.length - 1] !== days) {
+            balance = 0;
+            for (let i = 1; i <= days; i++) {
+                balance = balance * (1 + dailyRate) + daily;
+            }
+            labels.push(days);
+            data.push(Math.round(balance * 100) / 100);
+        }
+
+        const total = data[data.length - 1] || 0;
+        const years = Math.floor(days / 365);
+        const months = Math.floor((days % 365) / 30);
+        const remainingDays = days % 30;
+
+        let timeStr = '';
+        if (years > 0) timeStr += `${years} г. `;
+        if (months > 0) timeStr += `${months} мес. `;
+        if (remainingDays > 0 || (years === 0 && months === 0)) timeStr += `${remainingDays || days} дн.`;
+
+        document.getElementById('resultByDaysContent').innerHTML = `
+            <div class="result-box">
+                <div class="big">${days} <small>дней</small></div>
+                <div class="sub">${timeStr} · ${rate > 0 ? `с учётом ${rate}% годовых` : 'без учёта процентов'}</div>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:#4a5b78;">
+                <span>💰 Взнос: ${daily} ₽/день</span>
+                <span>📈 Ставка: ${rate}%</span>
+                <span>🎯 Итого: ${total.toFixed(2)} ₽</span>
+            </div>
+        `;
+
+        const progress = Math.min(100, (total / target) * 100);
+        document.getElementById('progressByDays').style.width = progress + '%';
+        document.getElementById('progressLabelByDays').textContent = progress.toFixed(1) + '%';
+        document.getElementById('targetLabelByDays').textContent = target.toLocaleString() + ' ₽';
+
+        renderChart(labels, data, `Ежедневный взнос: ${daily} ₽ · ${days} дней`, target);
+        document.getElementById('chartWrapper').classList.remove('hidden');
+    }
+
+    // ================================================================
+    // ГРАФИК
+    // ================================================================
+    function renderChart(labels, data, label, target) {
+        const ctx = document.getElementById('goalChart').getContext('2d');
+        if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+
+        chartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels.map(String),
+                datasets: [
+                    {
+                        label: label,
+                        data: data,
+                        borderColor: '#8e44ad',
+                        backgroundColor: 'rgba(142,68,173,0.08)',
+                        fill: true,
+                        tension: 0.1,
+                        pointRadius: 0,
+                    },
+                    {
+                        label: 'Цель',
+                        data: labels.map(() => target),
+                        borderColor: '#d9534f',
+                        borderDash: [6, 4],
+                        backgroundColor: 'transparent',
+                        pointRadius: 0,
+                        borderWidth: 1.5,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 10 }, boxWidth: 12 } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                if (ctx.dataset.label === 'Цель') return 'Цель: ' + ctx.parsed.y.toLocaleString('ru-RU') + ' ₽';
+                                return ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString('ru-RU') + ' ₽';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { callback: (val) => val >= 1000000 ? (val/1000000).toFixed(1)+'M' : val >= 1000 ? (val/1000).toFixed(0)+'k' : val.toFixed(0) } },
+                    x: { grid: { display: false }, ticks: { maxTicksLimit: 20 } }
+                }
+            }
+        });
+    }
+
+    // ================================================================
+    // БЫСТРЫЕ ПРИМЕРЫ
+    // ================================================================
+    const PRESETS = {
+        phone: { target: 50000, days: 365, rate: 0 },
+        pc: { target: 120000, days: 365, rate: 0 },
+        car: { target: 500000, days: 730, rate: 0 },
+        flat: { target: 3000000, days: 1095, rate: 0 },
+        daily100: { target: 50000, daily: 100, rate: 0 },
+        daily300: { target: 50000, daily: 300, rate: 0 },
+        daily500: { target: 50000, daily: 500, rate: 0 },
+        daily1000: { target: 50000, daily: 1000, rate: 0 },
+    };
+
+    function loadPreset(id) {
+        const p = PRESETS[id];
+        if (!p) return;
+        if (currentMode === 'byAmount') {
+            document.getElementById('targetAmount').value = p.target || 50000;
+            document.getElementById('targetDays').value = p.days || 365;
+            document.getElementById('rateAmount').value = p.rate || 0;
+            calculateByAmount();
+        } else {
+            document.getElementById('targetAmountDays').value = p.target || 50000;
+            document.getElementById('dailyAmount').value = p.daily || 100;
+            document.getElementById('rateDays').value = p.rate || 0;
+            calculateByDays();
+        }
+        saveData();
+    }
+
+    // ================================================================
+    // ЭКСПОРТ / ИМПОРТ
+    // ================================================================
+    function exportJSON() {
+        const data = {
+            mode: currentMode,
+            targetAmount: document.getElementById('targetAmount').value,
+            targetDays: document.getElementById('targetDays').value,
+            rateAmount: document.getElementById('rateAmount').value,
+            targetAmountDays: document.getElementById('targetAmountDays').value,
+            dailyAmount: document.getElementById('dailyAmount').value,
+            rateDays: document.getElementById('rateDays').value,
+        };
+        const json = JSON.stringify(data, null, 2);
+        const blob = new Blob([json], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `goal_${new Date().toISOString().slice(0,10)}.json`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    function importJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                if (data.mode) switchMode(data.mode);
+                document.getElementById('targetAmount').value = data.targetAmount || 50000;
+                document.getElementById('targetDays').value = data.targetDays || 365;
+                document.getElementById('rateAmount').value = data.rateAmount || 0;
+                document.getElementById('targetAmountDays').value = data.targetAmountDays || 50000;
+                document.getElementById('dailyAmount').value = data.dailyAmount || 100;
+                document.getElementById('rateDays').value = data.rateDays || 0;
+                saveData();
+                if (currentMode === 'byAmount') calculateByAmount();
+                else calculateByDays();
+                alert('Данные импортированы');
+            } catch(err) { alert('Ошибка: ' + err.message); }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    }
+
+    // ================================================================
+    // СБРОС
+    // ================================================================
+    function resetAll() {
+        if (!confirm('Сбросить все данные?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+    }
+
+    // ================================================================
+    // АВТОСОХРАНЕНИЕ
+    // ================================================================
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('change', function() {
+            saveData();
+            if (currentMode === 'byAmount') calculateByAmount();
+            else calculateByDays();
+        });
+    });
+
+    // ================================================================
+    // ЗАПУСК
+    // ================================================================
+    init();
+</script>
+
+</body></html>

@@ -1,0 +1,24 @@
+{
+  "name": "noir-finance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal finance dashboard on Cloudflare Workers, D1 and R2",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrations:apply": "wrangler d1 migrations apply DB --remote",
+    "deploy": "npm run db:migrations:apply && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_PASSWORD": {
+        "description": "Your private administrator password. Use a unique password; do not reuse your GitHub password."
+      },
+      "SESSION_SECRET": {
+        "description": "Random secret of at least 32 characters used to sign login sessions. Generate a new value; never share it."
+      }
+    }
+  }
+}
