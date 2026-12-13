@@ -1,3 +1,4 @@
+
 name = "noir-finance"
 main = "worker.js"
 compatibility_date = "2026-12-13"
@@ -10,12 +11,5 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "noir-finance-db"
-database_id = "00000000000000000000000000000000"
+database_id = "ВСТАВИМ_ID_БАЗЫ"
 migrations_dir = "migrations"
-
-[[r2_buckets]]
-binding = "BACKUPS"
-bucket_name = "noir-finance-backups"
-
-[triggers]
-crons = ["0 3 * * *"]
