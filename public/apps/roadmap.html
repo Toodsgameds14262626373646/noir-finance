@@ -19709,7 +19709,7 @@
         days.forEach((day, index) => {
             if (!(day.operations || []).length) return;
             const date = getDayDate(index);
-            if (date && /^\\d{4}-\\d{2}-\\d{2}$/.test(date)) years.add(Number(date.slice(0, 4)));
+            if (date && date.length === 10 && date[4] === '-' && date[7] === '-') years.add(Number(date.slice(0, 4)));
         });
         const current = new Date();
         const sortedYears = [...years].sort((a,b) => a-b);
